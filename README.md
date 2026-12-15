@@ -1,11 +1,36 @@
-# تطبيق الإدارة والصيدلي — DR saleh sabry
+# DR saleh sabry — Pharmacy System
 
-Flutter app connected to the existing Supabase project.
+مشروع نظام الصيدلية: لوحة إدارة عربية RTL + Backend API باستخدام NestJS وPrisma.
 
-## Run
-```bash
-flutter pub get
-flutter run --dart-define=SUPABASE_URL=https://fsdaxuxilliofkgldcki.supabase.co --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+## محتويات المستودع
+
+- `admin/` — لوحة الإدارة Next.js (واجهة تجريبية ببيانات محلية حاليًا).
+- `backend/` — API باستخدام NestJS، Prisma، PostgreSQL، وإدارة المنتجات والطلبات والمخزون والروشتات والمستخدمين.
+
+> تطبيق Flutter للعميل/الصيدلي، وربط Supabase الفعلي، وإعداد النشر لم تكتمل بعد. لا تضع أي مفاتيح سرية في GitHub.
+
+## تشغيل لوحة الإدارة
+
+```powershell
+cd admin
+npm install
+npm run dev
 ```
 
-Never put a Supabase service-role key in the app. Use only the publishable/anon key and enforce access with RLS.
+## تشغيل Backend
+
+```powershell
+cd backend
+npm install
+Copy-Item .env.example .env
+# حدّث DATABASE_URL وJWT_SECRET داخل backend/.env
+npx prisma generate
+npx prisma migrate dev --name init
+npm run start:dev
+```
+
+## GitHub
+
+المستودع المستهدف: https://github.com/comamedo124-png/dr-saleh-sabry
+
+على Windows افتح PowerShell داخل مجلد المشروع وشغّل `publish-to-github.ps1`.
